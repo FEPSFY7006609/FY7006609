@@ -589,8 +589,10 @@ function drawColumnChart() {
   <!-- ////////////////////////////// Word count function ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
 <!-- Placeholder for total word count -->
-<p id="totalWordCount"></p>
 <hr>
+<p id="totalWordCount"
+   style="text-align: center; font-size: 16px; font-weight: bold;">
+</p>
 <script>
   // Function to calculate and display word count for a specified section
   function displayWordCount(sectionId, outputId) {
@@ -614,7 +616,7 @@ function drawColumnChart() {
     document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
   }
   // Run the function for specific sections and display total count when the page loads
-  window.onload = displayTotalWordCount;
+  window.addEventListener("load", displayTotalWordCount); 
 </script>
   
 </body>

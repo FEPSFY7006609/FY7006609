@@ -39,6 +39,19 @@
     }
   </style>
 
+<!-- Mathematical equation renderer -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']]
+  }
+};
+</script>
+
+<script defer
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+  
 </head>
 
 <body style="background-color:#FFFFFF;margin-left:50px;">
@@ -331,7 +344,478 @@ The efficiency of these systems is heavily dependent on communication latency. E
 
   <h4>3. Market Liquidity and Efficiency</h4>
 
-  <p>[ADD RESEARCH HERE]</p>
+  <p>
+    Market liquidity describes the ability to execute transactions without a significant fluctuation in asset prices. H-F traders can contribute to liquidity through continuous orders, however the rapid withdrawal of such orders during periods of market uncertainty can increase market vulnerability.
+  </p>
+
+    <p>
+      There is a linear relationship betwwen order flow imbalance and short term price changes, with the price impact coefficient inversely proportional to market depth (quantity of buy and sell orders available at different price levels within a financial market) (Cont et al. 2014).
+    </p>
+
+<!-- Mathematical price impact models -->
+
+<div style="display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 25px auto;">
+
+  <div style="flex: 1 1 280px;
+              max-width: 420px;
+              padding: 20px;
+              border: 1px solid #ccd5df;
+              border-top: 4px solid #147b83;
+              border-radius: 6px;
+              text-align: center;">
+
+    <strong>Linear Price Impact Model</strong>
+
+    <div style="font-size: 22px;">
+      \[
+      \Delta P_k = \beta OFI_k + \varepsilon_k
+      \]
+    </div>
+
+    <div style="text-align: left; font-size: 14px;">
+      <p>\(\Delta P_k\) = Change in mid-price</p>
+      <p>\(\beta\) = Price impact coefficient</p>
+      <p>\(OFI_k\) = Order flow imbalance</p>
+      <p>\(\varepsilon_k\) = Residual error</p>
+    </div>
+
+    <p style="font-size: 12px;">
+      <strong>Equation 1:</strong>
+      Cont et al. (2014).
+    </p>
+
+  </div>
+
+  <div style="flex: 1 1 280px;
+              max-width: 420px;
+              padding: 20px;
+              border: 1px solid #ccd5df;
+              border-top: 4px solid #147b83;
+              border-radius: 6px;
+              text-align: center;">
+
+    <strong>Market Depth Model</strong>
+
+    <div style="font-size: 22px;">
+      \[
+      \beta_i = \frac{c}{AD_i^\lambda} + \nu_i
+      \]
+    </div>
+
+    <div style="text-align: left; font-size: 14px;">
+      <p>\(AD_i\) = Average market depth</p>
+      <p>\(c\) = Model constant</p>
+      <p>\(\lambda\) = Price impact exponent</p>
+      <p>\(\nu_i\) = Residual error</p>
+    </div>
+
+    <p style="font-size: 12px;">
+      <strong>Equation 2:</strong>
+      Cont et al. (2014).
+    </p>
+
+  </div>
+
+</div>
+    
+    <p>
+      As market depth increases, identical order flow imbalances generate substantial market price fluctuations. This relationship provides a mathematical explanation for how liquidity withdrawal can increase volatility in the market.
+    </p>
+
+    <figure style="max-width: 750px; margin: 25px auto; text-align: center;">
+
+  <div id="liquidity_chart"
+       style="width: 100%; height: 400px;">
+  </div>
+
+  <figcaption style="font-size: 13px;">
+    <strong>Figure 5:</strong> Comparison of empirical
+    price impact exponents for ten selected US stocks
+    against the theoretical inverse proportionality
+    exponent. Source: Cont, Kukanov and Stoikov,
+    research manuscript, Table 3.
+  </figcaption>
+
+</figure>
+
+<script>
+
+google.charts.load('current', {
+  packages: ['corechart']
+});
+
+google.charts.setOnLoadCallback(drawLiquidityChart);
+
+function drawLiquidityChart() {
+
+  var data = google.visualization.arrayToDataTable([
+    ['Stock', 'Empirical exponent', 'Theoretical exponent'],
+    ['AMD', 0.94, 1],
+    ['BAC', 0.96, 1],
+    ['BDX', 1.04, 1],
+    ['CAT', 0.96, 1],
+    ['COP', 0.80, 1],
+    ['ETN', 1.07, 1],
+    ['LMT', 1.14, 1],
+    ['MRK', 0.81, 1],
+    ['SLB', 1.03, 1],
+    ['XTO', 1.04, 1]
+  ]);
+
+  var options = {
+    title: 'Empirical Price Impact Exponents',
+    hAxis: {
+      title: 'Stock ticker'
+    },
+    vAxis: {
+      title: 'Price impact exponent',
+      viewWindow: {
+        min: 0,
+        max: 1.3
+      }
+    },
+    seriesType: 'bars',
+    series: {
+      0: {color: '#147b83'},
+      1: {
+        type: 'line',
+        color: '#e19b39',
+        lineWidth: 2,
+        lineDashStyle: [4, 4]
+      }
+    },
+    legend: {
+      position: 'bottom'
+    },
+    backgroundColor: 'transparent',
+    chartArea: {
+      left: 75,
+      top: 50,
+      width: '80%',
+      height: '65%'
+    }
+  };
+
+  var chart = new google.visualization.ComboChart(
+    document.getElementById('liquidity_chart')
+  );
+
+  chart.draw(data, options);
+
+}
+
+</script>
+
+    <p>
+      Figure 5 compares estimated price impact exponents with the theoretical value of unity (1). The proximity of observed values to unity supports an approximately inverse relationship between market depth and price sensitivity, showing that declining liquidity can increase market disturbances.
+    </p>
+
+    <!-- Interactive Market Liquidity Simulator -->
+
+<div id="liquiditySimulator"
+     style="max-width: 800px;
+            margin: 30px auto;
+            padding: 25px;
+            border: 1px solid #ccd5df;
+            border-top: 5px solid #147b83;
+            border-radius: 8px;
+            background: #f5f8fa;
+            color: #183047;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);">
+
+  <h3 style="text-align: center; margin-top: 0;">
+    Interactive Market Liquidity Simulator
+  </h3>
+
+  <p style="text-align: center; font-size: 14px;">
+    Investigating the relationship between market depth,
+    order flow imbalance and price sensitivity.
+  </p>
+
+  <div style="text-align: center; font-size: 22px;">
+    \[
+    \Delta P = \frac{c \cdot OFI}{D^\lambda}
+    \]
+  </div>
+
+  <hr>
+
+  <!-- Market depth slider -->
+
+  <p>
+    <strong>Market Depth (D):</strong>
+    <span id="depthValue">500</span>
+  </p>
+
+  <input type="range"
+         id="marketDepth"
+         min="10"
+         max="1000"
+         step="10"
+         value="500"
+         style="width: 100%; accent-color: #147b83;"
+         oninput="updateLiquidityModel()">
+
+  <!-- Order flow imbalance slider -->
+
+  <p>
+    <strong>Order Flow Imbalance (OFI):</strong>
+    <span id="ofiValue">-100</span>
+  </p>
+
+  <input type="range"
+         id="orderFlow"
+         min="-200"
+         max="200"
+         step="10"
+         value="-100"
+         style="width: 100%; accent-color: #147b83;"
+         oninput="updateLiquidityModel()">
+
+  <!-- Price impact exponent slider -->
+
+  <p>
+    <strong>Price Impact Exponent (λ):</strong>
+    <span id="lambdaValue">1.00</span>
+  </p>
+
+  <input type="range"
+         id="impactExponent"
+         min="0.5"
+         max="1.5"
+         step="0.01"
+         value="1"
+         style="width: 100%; accent-color: #147b83;"
+         oninput="updateLiquidityModel()">
+
+  <hr>
+
+  <!-- Numerical results -->
+
+  <div style="display: flex;
+              justify-content: space-around;
+              flex-wrap: wrap;
+              text-align: center;
+              gap: 20px;">
+
+    <div>
+      <p>Predicted Price Change</p>
+      <strong id="predictedPrice"
+              style="font-size: 32px;">
+        -0.200
+      </strong>
+    </div>
+
+    <div>
+      <p>Price Impact Coefficient</p>
+      <strong id="impactCoefficient"
+              style="font-size: 32px;">
+        0.00200
+      </strong>
+    </div>
+
+  </div>
+
+  <!-- Interactive Google Chart -->
+
+  <div id="interactiveLiquidityChart"
+       style="width: 100%; height: 320px;">
+  </div>
+
+  <!-- Preset scenarios -->
+
+  <div style="display: flex;
+              justify-content: center;
+              flex-wrap: wrap;
+              gap: 10px;">
+
+    <button onclick="setLiquidityScenario(500,-100,1)"
+            style="padding: 10px 16px;
+                   background: #183047;
+                   color: white;
+                   border: none;
+                   border-radius: 5px;
+                   cursor: pointer;">
+      Normal Market
+    </button>
+
+    <button onclick="setLiquidityScenario(20,-100,1)"
+            style="padding: 10px 16px;
+                   background: #147b83;
+                   color: white;
+                   border: none;
+                   border-radius: 5px;
+                   cursor: pointer;">
+      Liquidity Withdrawal
+    </button>
+
+    <button onclick="setLiquidityScenario(500,-100,0.98)"
+            style="padding: 10px 16px;
+                   background: #183047;
+                   color: white;
+                   border: none;
+                   border-radius: 5px;
+                   cursor: pointer;">
+      Empirical Exponent
+    </button>
+
+  </div>
+
+  <p style="font-size: 12px;
+            text-align: center;
+            margin-top: 20px;">
+    Illustrative mathematical simulation using normalised
+    units, c = 1 and zero residual error.
+    Adapted from Cont et al. (2014).
+  </p>
+
+</div>
+
+<p style="text-align: center; font-size: 13px;">
+  <strong>Figure 6:</strong> Interactive mathematical
+  model demonstrating the influence of market depth
+  and order flow imbalance on price sensitivity.
+  Source: Author's model, adapted from Cont et al. (2014).
+</p>
+
+<script>
+
+let liquidityChartReady = false;
+
+google.charts.load('current', {
+  packages: ['corechart']
+});
+
+google.charts.setOnLoadCallback(function() {
+  liquidityChartReady = true;
+  updateLiquidityModel();
+});
+
+function updateLiquidityModel() {
+
+  const D = Number(
+    document.getElementById("marketDepth").value
+  );
+
+  const OFI = Number(
+    document.getElementById("orderFlow").value
+  );
+
+  const lambda = Number(
+    document.getElementById("impactExponent").value
+  );
+
+  const beta = 1 / Math.pow(D, lambda);
+  const priceChange = beta * OFI;
+
+  document.getElementById("depthValue").textContent = D;
+
+  document.getElementById("ofiValue").textContent = OFI;
+
+  document.getElementById("lambdaValue").textContent =
+    lambda.toFixed(2);
+
+  document.getElementById("impactCoefficient").textContent =
+    beta.toFixed(5);
+
+  const priceOutput =
+    document.getElementById("predictedPrice");
+
+  priceOutput.textContent =
+    (priceChange > 0 ? "+" : "") + priceChange.toFixed(3);
+
+  priceOutput.style.color =
+    priceChange < 0 ? "#c0392b" :
+    priceChange > 0 ? "#16834b" : "#183047";
+
+  if (!liquidityChartReady) return;
+
+  const rows = [
+    ['Market Depth', 'Absolute Price Impact', 'Selected Depth']
+  ];
+
+  for (let depth = 10; depth <= 1000; depth += 10) {
+
+    const impact =
+      Math.abs(OFI / Math.pow(depth, lambda));
+
+    rows.push([
+      depth,
+      impact,
+      depth === D ? impact : null
+    ]);
+
+  }
+
+  const data =
+    google.visualization.arrayToDataTable(rows);
+
+  const options = {
+
+    title: 'Market Depth vs Price Impact',
+
+    hAxis: {
+      title: 'Market Depth (normalised units)'
+    },
+
+    vAxis: {
+      title: 'Absolute Price Impact',
+      minValue: 0
+    },
+
+    series: {
+      0: {
+        color: '#147b83',
+        lineWidth: 3,
+        pointSize: 0
+      },
+      1: {
+        color: '#e19b39',
+        lineWidth: 0,
+        pointSize: 9
+      }
+    },
+
+    legend: {position: 'none'},
+
+    backgroundColor: 'transparent',
+
+    chartArea: {
+      left: 75,
+      top: 45,
+      width: '75%',
+      height: '65%'
+    }
+
+  };
+
+  const chart = new google.visualization.LineChart(
+    document.getElementById('interactiveLiquidityChart')
+  );
+
+  chart.draw(data, options);
+
+}
+
+function setLiquidityScenario(depth, ofi, lambda) {
+
+  document.getElementById("marketDepth").value = depth;
+
+  document.getElementById("orderFlow").value = ofi;
+
+  document.getElementById("impactExponent").value = lambda;
+
+  updateLiquidityModel();
+
+}
+
+window.addEventListener('resize', updateLiquidityModel);
+
+</script>
 
   <h4>4. Benefits and Risks of HFT</h4>
 

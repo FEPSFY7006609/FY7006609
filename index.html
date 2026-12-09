@@ -199,7 +199,135 @@ The efficiency of these systems is heavily dependent on communication latency. E
 
   <h4>2. Trading Speed and Latency</h4>
 
-  <p>[ADD RESEARCH HERE]</p>
+  <p>
+    Latency is the time delay between receiveing market information and executing a trading response. Therefore, the minimisation of this delay (reducing the latency) results in a competitive advantage, enabling algorithms to exploit short-lived pricing discrepancies before the competition (other systems)
+  </p>
+
+    <p>
+      Optical fibre introduces a physical restraint on trading speed, as signals now travel at approximately two-third of the speed of light in a vacuum. To work around this, firms will reduce the physical transmission distance via co-location, minimising propagation latency (time taken for a signal to travel from one location to another through the optical fibre cable). 
+    </p>
+
+    <p>
+      The competition for minute latency advantages has created a technological arms race, potentially damaging market liquidity (Budish et al. 2015). Rapid execution may also accelerate market disturbances.
+    </p>
+
+    <!-- FIGURES 3 AND 4 -->
+
+<div style="display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 25px auto;">
+
+  <!-- FIGURE 3: OPTICAL FIBRE LATENCY -->
+
+  <figure style="flex: 1 1 300px;
+                 max-width: 450px;
+                 margin: 0;
+                 text-align: center;">
+
+    <div id="latency_chart"
+         style="width: 100%; height: 320px;">
+    </div>
+
+    <figcaption style="font-size: 13px;">
+      <strong>Figure 3:</strong> Theoretical relationship
+      between optical fibre length and one-way propagation
+      latency, assuming a signal velocity of
+      2 × 10<sup>8</sup> m/s.
+      Source: Author's calculations.
+    </figcaption>
+
+  </figure>
+
+  <!-- FIGURE 4: HFT LATENCY STATISTICS -->
+
+  <figure style="flex: 1 1 300px;
+                 max-width: 450px;
+                 margin: 0;
+                 text-align: center;">
+
+    <img src="HFT_Latency_Statistics.png"
+         alt="Statistical findings on HFT latency races"
+         style="width: 100%; height: auto;">
+
+    <figcaption style="font-size: 13px;">
+      <strong>Figure 4:</strong> Empirical findings
+      on the high-frequency trading latency arms race.
+      Source: Aquilina, Budish and O'Neill (2021).
+    </figcaption>
+
+  </figure>
+
+</div>
+
+    <script>
+
+  google.charts.load('current', {
+    packages: ['corechart']
+  });
+
+  google.charts.setOnLoadCallback(drawLatencyChart);
+
+  function drawLatencyChart() {
+
+    var data = google.visualization.arrayToDataTable([
+      ['Fibre length (km)', 'Propagation latency (μs)'],
+      [0, 0],
+      [10, 50],
+      [20, 100],
+      [30, 150],
+      [40, 200],
+      [50, 250],
+      [60, 300],
+      [70, 350],
+      [80, 400],
+      [90, 450],
+      [100, 500]
+    ]);
+
+    var options = {
+      title: 'Effect of Optical Fibre Length on Latency',
+
+      hAxis: {
+        title: 'Optical fibre length (km)',
+        minValue: 0,
+        maxValue: 100
+      },
+
+      vAxis: {
+        title: 'Propagation latency (μs)',
+        minValue: 0,
+        maxValue: 500
+      },
+
+      legend: { position: 'none' },
+
+      colors: ['#147b83'],
+      lineWidth: 3,
+      pointSize: 4,
+
+      backgroundColor: 'transparent',
+
+      chartArea: {
+        left: 75,
+        top: 50,
+        width: '75%',
+        height: '65%'
+      }
+    };
+
+    var chart = new google.visualization.LineChart(
+      document.getElementById('latency_chart')
+    );
+
+    chart.draw(data, options);
+  }
+
+  window.addEventListener('resize', drawLatencyChart);
+
+</script>
 
   <h4>3. Market Liquidity and Efficiency</h4>
 

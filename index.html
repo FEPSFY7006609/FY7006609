@@ -143,10 +143,10 @@ This article investigates how mathematical modelling can explain the emergence o
     Analysis and discussion
   </h3>
 
-  <div id="analysis_InText">
+  <div id="Analysis_InText">
   
     <p>
-    To understand how algorithmic trading works in relation to financial market instability, we must examine the interaction between computational infrastructure, mathematical trading strategies and market dynamics. Below is the analysis that investigates how these mechanisms influence price formation and how they collectively may amplify market disturbances and create volatility.
+    To understand how algorithmic trading works in relation to financial market instability, we must examine the interaction between computational infrastructure, mathematical trading strategies and market dynamics. The following analysis investigates how these mechanisms influence price formation and how they collectively may amplify market disturbances and create volatility.
   </p>
 
   <h4>1. High-Frequency Trading Algorithms</h4>
@@ -213,15 +213,15 @@ The efficiency of these systems is heavily dependent on communication latency. E
   <h4>2. Trading Speed and Latency</h4>
 
   <p>
-    Latency is the time delay between receiveing market information and executing a trading response. Therefore, the minimisation of this delay (reducing the latency) results in a competitive advantage, enabling algorithms to exploit short-lived pricing discrepancies before the competition (other systems)
+    Latency is the time delay between receiving market information and executing a trading response. Therefore, the minimisation of this delay (reducing the latency) results in a competitive advantage, enabling algorithms to exploit short-lived pricing discrepancies before the competition (other systems)
   </p>
 
     <p>
-      Optical fibre introduces a physical restraint on trading speed, as signals now travel at approximately two-thirds of the speed of light in a vacuum. To work around this, firms will reduce the physical transmission distance via co-location, minimising propagation latency (time taken for a signal to travel from one location to another through the optical fibre cable). 
+      Optical fibre introduces a physical restraint on trading speed, as signals now travel at approximately two-thirds of the speed of light in a vacuum. To work around this, firms reduce the physical transmission distance via co-location, minimising propagation latency (time taken for a signal to travel from one location to another through the optical fibre cable). 
     </p>
 
     <p>
-      The competition for minute latency advantages has created a technological arms race, potentially damaging market liquidity (Budish et al. 2015). Rapid execution may also accelerate market disturbances.
+      The competition for minute latency advantages has created a technological arms race, potentially damaging market liquidity (Budish et al., 2015). Rapid execution may also accelerate market disturbances.
     </p>
 
     <!-- FIGURES 3 AND 4 -->
@@ -349,7 +349,7 @@ The efficiency of these systems is heavily dependent on communication latency. E
   </p>
 
     <p>
-      There is a linear relationship betwwen order flow imbalance and short term price changes, with the price impact coefficient inversely proportional to market depth (quantity of buy and sell orders available at different price levels within a financial market) (Cont et al. 2014).
+      There is a linear relationship between order flow imbalance and short-term price changes, with the price impact coefficient inversely proportional to market depth (quantity of buy and sell orders available at different price levels within a financial market) (Cont et al., 2014).
     </p>
 
 <!-- Mathematical price impact models -->
@@ -423,7 +423,7 @@ The efficiency of these systems is heavily dependent on communication latency. E
 </div>
     
     <p>
-      As market depth increases, identical order flow imbalances generate substantial market price fluctuations. This relationship provides a mathematical explanation for how liquidity withdrawal can increase volatility in the market.
+      As market depth decreases, identical order flow imbalances generate substantial market price fluctuations. This relationship provides a mathematical explanation for how liquidity withdrawal can increase volatility in the market.
     </p>
 
     <figure style="max-width: 750px; margin: 25px auto; text-align: center;">
@@ -515,7 +515,7 @@ function drawLiquidityChart() {
     </p>
 
     <p>
-Using figure 6 below, adjust the three sliders to investigate how different market conditions influence price movements. Market depth represents the quantity of available buy and sell orders, whilst order flow imbalance represents the strength and direction of buying or selling pressure, with negative values indicating selling pressure and positive values indicating buying pressure. The price impact exponent controls how strongly changes in market depth affect price sensitivity. The price impact coefficient measures how sensitive the asset price is to each unit of order flow imbalance, whilst the predicted price change represents the resulting estimated increase or decrease in asset price. The graph and calculated values update automatically as the sliders are adjusted, allowing users to observe how reduced market liquidity can amplify price fluctuations. Use the preset scenarios to compare normal market conditions with liquidity withdrawal, observing how identical selling pressure can produce significantly greater price movements when market depth decreases.
+Using Figure 6 below, adjust the three sliders to investigate how different market conditions influence price movements. Market depth represents the quantity of available buy and sell orders, whilst order flow imbalance represents the strength and direction of buying or selling pressure, with negative values indicating selling pressure and positive values indicating buying pressure. The price impact exponent controls how strongly changes in market depth affect price sensitivity. The price impact coefficient measures how sensitive the asset price is to each unit of order flow imbalance, whilst the predicted price change represents the resulting estimated increase or decrease in asset price. The graph and calculated values update automatically as the sliders are adjusted, allowing users to observe how reduced market liquidity can amplify price fluctuations. Use the preset scenarios to compare normal market conditions with liquidity withdrawal, observing how identical selling pressure can produce significantly greater price movements when market depth decreases.
 </p>
 
 

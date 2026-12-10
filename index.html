@@ -1026,16 +1026,25 @@ copy.querySelectorAll("script, style").forEach(
   element => element.remove()
 );
 
-// Remove automatically generated chart accessibility tables
+// Remove dynamically generated chart content
 copy.querySelectorAll(
-  "#latency_chart table, " +
-  "#liquidity_chart table, " +
-  "#interactiveLiquidityChart table, " +
-  "#feedback_chart table"
+  "#latency_chart, " +
+  "#liquidity_chart, " +
+  "#interactiveLiquidityChart, " +
+  "#feedback_chart, " +
+  "#flash_crash_chart"
 ).forEach(element => element.remove());
 
-// Count the remaining text
-const text = copy.textContent.trim();
+// Remove rendered mathematical equations
+copy.querySelectorAll("mjx-container").forEach(
+  element => element.remove()
+);
+
+// Remove unrendered mathematical equations
+const text = copy.textContent
+  .replace(/\\\[[\s\S]*?\\\]/g, " ")
+  .replace(/\\\([\s\S]*?\\\)/g, " ")
+  .trim();
 
     const wordArray = text.split(/\s+/).filter(Boolean);
 

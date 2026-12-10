@@ -925,6 +925,96 @@ function drawFeedbackChart() {
 
 </script>
 
+<h4>5. Case Study: The 2010 Flash Crash</h4>
+
+<p>
+On 6 May 2010, an algorithm initiated the sale of 75,000 E-Mini S&P 500 futures contracts, valued at approximately $4.1 billion. The resulting selling pressure corresponds to negative order flow imbalance in Equation 1.
+</p>
+
+<p>
+Buy-side market depth subsequently fell below 1% of its morning level, whilst futures prices declined by over 5% within approximately five minutes (SEC and CFTC, 2010). Equation 2 explains how declining liquidity amplifies price sensitivity.
+</p>
+
+<p>
+Repeated trading increased transaction volumes, accelerating the original selling algorithm and reinforcing market instability, consistent with the amplification mechanism in Equation 3. A five-second trading pause allowed buying interest to recover, helping interrupt this feedback cycle.
+</p>
+
+    <!-- FIGURE 8: FLASH CRASH MARKET DEPTH -->
+
+<figure style="max-width: 750px;
+               margin: 25px auto;
+               text-align: center;">
+
+  <div id="flash_crash_chart"
+       style="width: 100%; height: 380px;">
+  </div>
+
+  <figcaption style="font-size: 13px;">
+    <strong>Figure 8:</strong> Approximate E-Mini buy-side
+    market depth during the Flash Crash.
+    Source: SEC (2010).
+  </figcaption>
+
+</figure>
+
+<script>
+
+google.charts.setOnLoadCallback(drawFlashCrashChart);
+
+function drawFlashCrashChart() {
+
+  const data = google.visualization.arrayToDataTable([
+    ['Time (ET)', 'Buy-side market depth',
+     {role: 'style'}],
+
+    ['Morning', 100000, '#147b83'],
+    ['Mid-afternoon', 50000, '#147b83'],
+    ['14:40', 15000, '#e19b39'],
+    ['14:45', 1000, '#c0392b']
+  ]);
+
+  const options = {
+
+    title: 'Collapse of E-Mini Market Depth',
+
+    hAxis: {
+      title: 'Time (ET)'
+    },
+
+    vAxis: {
+      title: 'Buy-side contracts',
+      minValue: 0
+    },
+
+    legend: {
+      position: 'none'
+    },
+
+    backgroundColor: 'transparent',
+
+    chartArea: {
+      left: 95,
+      top: 50,
+      width: '80%',
+      height: '65%'
+    }
+
+  };
+
+  const chart = new google.visualization.ColumnChart(
+    document.getElementById('flash_crash_chart')
+  );
+
+  chart.draw(data, options);
+
+}
+
+</script>
+
+    <p>
+Assuming inverse proportionality and constant order flow imbalance, a 99% reduction in modelled market depth produces a hundredfold increase in theoretical price impact.
+</p>
+    
 </div>
   
   <hr>
@@ -1032,7 +1122,8 @@ copy.querySelectorAll(
   "#liquidity_chart, " +
   "#interactiveLiquidityChart, " +
   "#feedback_chart, " +
-  "#flash_crash_chart"
+  "#flash_crash_chart, " +
+  "#flash_crash_chart table"
 ).forEach(element => element.remove());
 
 // Remove rendered mathematical equations

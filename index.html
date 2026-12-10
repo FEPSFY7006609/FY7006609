@@ -95,6 +95,9 @@ window.MathJax = {
       <td><a href="#Analysis-and-discussion">Analysis and discussion</a></td>
     </tr>
     <tr>
+  <td><a href="#Conclusion">Conclusion</a></td>
+</tr>
+    <tr>
       <td><a href="#References">References</a></td>
     </tr>
   </table>
@@ -491,7 +494,7 @@ function drawLiquidityChart() {
 </script>
 
     <p>
-The proximity of the empirical exponents in Figure 5 to 1 supports an approximately inverse relationship between market depth and price sensitivity.
+The selected empirical exponents support approximate inverse proportionality, although variation across stocks demonstrates limitations in the model.
 </p>
 
     <p>
@@ -968,8 +971,8 @@ function drawFlashCrashChart() {
      {role: 'style'}],
 
     ['Morning', 100000, '#147b83'],
-    ['Mid-afternoon', 50000, '#147b83'],
-    ['14:40', 15000, '#e19b39'],
+    ['Mid-afternoon (<50k)', 50000, '#147b83'],
+['Approx. 14:44', 1000, '#c0392b']
     ['14:45', 1000, '#c0392b']
   ]);
 
@@ -1012,13 +1015,25 @@ function drawFlashCrashChart() {
 </script>
 
     <p>
-Assuming inverse proportionality and constant order flow imbalance, a 99% reduction in modelled market depth produces a hundredfold increase in theoretical price impact.
+Assuming inverse proportionality and constant order flow imbalance, a 99% reduction in modelled depth increases theoretical price impact hundredfold. However, total order book depth differs from the model's best-quote depth.
 </p>
     
 </div>
   
   <hr>
 
+<h3 id="Conclusion">Conclusion</h3>
+
+<div id="Conclusion_InText">
+
+<p>
+Mathematical modelling demonstrates how liquidity withdrawal and positive feedback can amplify financial market disturbances. Although algorithmic trading improves price efficiency, the Flash Crash illustrates how interacting trading strategies can generate systemic instability, highlighting the importance of effective market safeguards.
+</p>
+
+</div>
+
+<hr>
+  
   <!-- EXTERNAL LINK -->
 
   <h4>Further Reading</h4>
@@ -1150,8 +1165,11 @@ const text = copy.textContent
     const AnalysisCount =
       displayWordCount("Analysis_InText");
 
-    const totalWordCount =
-      IntroductionCount + AnalysisCount;
+    const ConclusionCount =
+    displayWordCount("Conclusion_InText");
+
+const totalWordCount =
+    IntroductionCount + AnalysisCount + ConclusionCount;
 
     document.getElementById("totalWordCount").innerText =
       `Total word count: ${totalWordCount}`;

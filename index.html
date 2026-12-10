@@ -134,7 +134,7 @@ Mathematical modelling has become a cornerstone of modern financial markets, fac
   <div id="Analysis_InText">
   
     <p>
-      The following analysis examines how computational infrastrucutre, mathematical trading strategies and market dynamics collectively influence market stability.
+      The following analysis examines how computational infrastructure, mathematical trading strategies and market dynamics collectively influence market stability.
   </p>
 
   <h4>1. High-Frequency Trading Algorithms</h4>
@@ -799,9 +799,131 @@ window.addEventListener('resize', updateLiquidityModel);
 
 </script>
 
-  <h4>4. Benefits and Risks of HFT</h4>
+  <h4>4. Mathematical Modelling of Positive Feedback Loops</h4>
 
-  <p>[ADD RESEARCH HERE]</p>
+<p>
+Trading responses to falling prices can amplify selling pressure, creating positive feedback (Kirilenko et al., 2017). This behaviour can be represented using a simplified discrete-time model:
+</p>
+
+<div style="max-width: 450px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ccd5df;
+            border-top: 4px solid #147b83;
+            border-radius: 6px;
+            text-align: center;">
+
+  <strong>Positive Feedback Model</strong>
+
+  <div style="font-size: 22px;">
+    \[
+    x_{t+1}=gx_t
+    \]
+    \[
+    x_t=x_0g^t
+    \]
+  </div>
+
+  <p>\(x_t\) = Price disturbance</p>
+  <p>\(g\) = Feedback gain</p>
+  <p>\(t\) = Trading iteration</p>
+
+  <p style="font-size: 12px;">
+    <strong>Equation 3:</strong> Author's simplified feedback model.
+  </p>
+
+</div>
+
+<p>
+For \(0 \leq g < 1\), disturbances decay; at \(g=1\), they persist. When \(g>1\), disturbances grow exponentially, demonstrating potential market instability.
+</p>
+
+    <!-- FIGURE 7: POSITIVE FEEDBACK MODEL -->
+
+<figure style="max-width: 750px;
+               margin: 25px auto;
+               text-align: center;">
+
+  <div id="feedback_chart"
+       style="width: 100%; height: 380px;">
+  </div>
+
+  <figcaption style="font-size: 13px;">
+    <strong>Figure 7:</strong> Simulated disturbance
+    amplification under different feedback gains.
+    Source: Author's calculations.
+  </figcaption>
+
+</figure>
+
+<script>
+
+google.charts.setOnLoadCallback(drawFeedbackChart);
+
+function drawFeedbackChart() {
+
+  const rows = [
+    ['Iteration', 'Stable (g = 0.5)',
+     'Neutral (g = 1)', 'Unstable (g = 1.5)']
+  ];
+
+  for (let t = 0; t <= 8; t++) {
+
+    rows.push([
+      t,
+      Math.pow(0.5, t),
+      Math.pow(1, t),
+      Math.pow(1.5, t)
+    ]);
+
+  }
+
+  const data =
+    google.visualization.arrayToDataTable(rows);
+
+  const options = {
+
+    title: 'Feedback Gain and Market Stability',
+
+    hAxis: {
+      title: 'Trading iteration',
+      format: '0'
+    },
+
+    vAxis: {
+      title: 'Disturbance magnitude',
+      minValue: 0
+    },
+
+    colors: ['#147b83', '#e19b39', '#c0392b'],
+
+    lineWidth: 3,
+    pointSize: 4,
+
+    legend: {
+      position: 'bottom'
+    },
+
+    backgroundColor: 'transparent',
+
+    chartArea: {
+      left: 75,
+      top: 50,
+      width: '80%',
+      height: '65%'
+    }
+
+  };
+
+  const chart = new google.visualization.LineChart(
+    document.getElementById('feedback_chart')
+  );
+
+  chart.draw(data, options);
+
+}
+
+</script>
 
 </div>
   
@@ -908,7 +1030,8 @@ copy.querySelectorAll("script, style").forEach(
 copy.querySelectorAll(
   "#latency_chart table, " +
   "#liquidity_chart table, " +
-  "#interactiveLiquidityChart table"
+  "#interactiveLiquidityChart table, " +
+  "#feedback_chart table"
 ).forEach(element => element.remove());
 
 // Count the remaining text

@@ -1201,53 +1201,39 @@ function drawColumnChart() {
     window.onload = getLastUpdatedTime;
 </script>
 
-
- <!-- //////////////////////////////////////////////////////////////////////////////// -->
+  <!-- //////////////////////////////////////////////////////////////////////////////// -->
   <!-- ////////////////////////////// Word count function ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
 <!-- Placeholder for total word count -->
-<!-- Total article word count -->
-
+<p id="totalWordCount"></p>
 <hr>
-
-<p id="totalWordCount"
-   style="text-align: center; font-size: 16px; font-weight: bold;">
-   Calculating word count...
-</p>
-
 <script>
-
-  function calculateArticleWordCount() {
-
-    const sections = [
-      "Introduction_InText",
-      "Analysis_InText"
-    ];
-
-    let total = 0;
-
-    sections.forEach(function(id) {
-
-      const section = document.getElementById(id);
-
-      if (section) {
-        const text = section.innerText.trim();
-        const words = text.split(/\s+/).filter(Boolean);
-        total += words.length;
-      } else {
-        console.warn("Section not found: " + id);
-      }
-
-    });
-
-    document.getElementById("totalWordCount").innerText =
-      "Total Article Word Count: " + total + " / 1000 words";
-
+  // Function to calculate and display word count for a specified section
+  function displayWordCount(sectionId, outputId) {
+    // Get the text content from the specified section
+    const text = document.getElementById(sectionId).textContent;
+    // Split text into words based on spaces and filter out any empty strings
+    const wordArray = text.trim().split(/\s+/);
+    // Count the words
+    const wordCount = wordArray.length;
+    // Return the word count for summing purposes
+    return wordCount;
   }
-
-  calculateArticleWordCount();
-
+  // Function to calculate and display total word count from selected sections
+  function displayTotalWordCount() {
+    // Calculate word count for each section and accumulate the total
+    const IntroductionCount = displayWordCount("Introduction_InText");
+    const AnalysisCount = displayWordCount("Analysis_InText");
+    // Calculate the sum of all selected sections
+    const totalWordCount = IntroductionCount + AnalysisCount;
+    // Display the total word count
+    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+  }
+  // Run the function for specific sections and display total count when the page loads
+  window.onload = displayTotalWordCount;
 </script>
-  
+
+
+
 </body>
 </html>

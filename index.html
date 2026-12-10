@@ -920,7 +920,22 @@ window.addEventListener('resize', updateLiquidityModel);
       return 0;
     }
 
-    const text = section.innerText.trim();
+   const copy = section.cloneNode(true);
+
+// Remove JavaScript and styling code
+copy.querySelectorAll("script, style").forEach(
+  element => element.remove()
+);
+
+// Remove automatically generated chart accessibility tables
+copy.querySelectorAll(
+  "#latency_chart table, " +
+  "#liquidity_chart table, " +
+  "#interactiveLiquidityChart table"
+).forEach(element => element.remove());
+
+// Count the remaining text
+const text = copy.textContent.trim();
 
     const wordArray = text.split(/\s+/).filter(Boolean);
 

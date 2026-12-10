@@ -118,19 +118,7 @@ window.MathJax = {
 <div class="ex1" id="Introduction_InText">
 
 <p>
-Mathematical modelling has become a cornerstone of modern financial markets. With the emergence of artificial intelligence and advancements in computational technology, the importance of these models continues to grow as financial decision-making increasingly shifts from speculative judgement towards quantitative, data-driven analysis. The integration of mathematical models and computational systems has facilitated the development of automated trading strategies capable of identifying market inefficiencies, recognising profitable opportunities and executing transactions with minimal human intervention.
-</p>
-
-<p>
-However, despite their computational sophistication, the collective behaviour of these systems can produce unintended consequences. The simultaneous execution of trading strategies, withdrawal of market liquidity and formation of positive feedback loops can amplify relatively minor price fluctuations into substantial financial disturbances.
-</p>
-
-<p>
-The automated financial markets vulnerability was demonstrated on 6 May 2010, during an event now known as the Flash Crash, when major US financial indices experienced dramatic declines followed by rapid recoveries within minutes. The event raised fundamental questions regarding the stability of increasingly automated financial markets and the role of high-frequency trading in amplifying market disturbances.
-</p>
-
-<p>
-This article investigates how mathematical modelling can explain the emergence of financial market instability, using the 2010 Flash Crash as a case study. Particular emphasis is placed on the relationship between order imbalances, market liquidity, price volatility and self-reinforcing feedback mechanisms.
+Mathematical modelling has become a cornerstone of modern financial markets, facilitating automated trading strategies capable of identifying market inefficiencies and executing transactions with minimal human intervention. Despite their computational sophistication, the collective behaviour of these systems can produce unintended consequences. Simultaneous trading decisions, liquidity withdrawal and positive feedback loops can amplify minor price fluctuations into substantial financial disturbances. This vulnerability was demonstrated on 6 May 2010, during the Flash Crash, when major US financial indices experienced dramatic declines followed by rapid recoveries within minutes. This article investigates how mathematical modelling can explain financial market instability, using the 2010 Flash Crash as a case study. Emphasis is placed on the relationship between order flow imbalance, market liquidity, price volatility and self-reinforcing feedback mechanisms.
 </p>
 
 </div>
@@ -146,17 +134,17 @@ This article investigates how mathematical modelling can explain the emergence o
   <div id="Analysis_InText">
   
     <p>
-    To understand how algorithmic trading works in relation to financial market instability, we must examine the interaction between computational infrastructure, mathematical trading strategies and market dynamics. The following analysis investigates how these mechanisms influence price formation and how they collectively may amplify market disturbances and create volatility.
+      The following analysis examines how computational infrastrucutre, mathematical trading strategies and market dynamics collectively influence market stability.
   </p>
 
   <h4>1. High-Frequency Trading Algorithms</h4>
 
-  <p>
-High-frequency trading (HFT) is a specialised form of algorithmic trading characterised by rapid order execution, short holding periods and frequent transactions. Trading algorithms continuously process market data, identifying opportunities through mathematical and statistical analysis before automatically submitting, modifying or cancelling orders. 
-  </p>
+<p>
+High-frequency trading (HFT) is a form of algorithmic trading characterised by rapid order execution, short holding periods and frequent transactions. Algorithms analyse market data before automatically submitting, modifying or cancelling orders.
+</p>
 
-    <p>
-    Brogaard et al. (2014) found that high-frequency traders contribute to price efficiency by responding to persistent price movements and correcting temporary pricing discrepancies. Figure 1 illustrates the operational architecture of a simplified HFT system, from market data acquisition to order execution.
+<p>
+Brogaard et al. (2014) found that HFT contributes to price efficiency by correcting temporary pricing discrepancies. Figure 1 illustrates the operational architecture of an HFT system.
 </p>
 
    <div style="display: flex;
@@ -178,9 +166,9 @@ High-frequency trading (HFT) is a specialised form of algorithmic trading charac
          style="width: 100%; height: auto;">
 
     <figcaption style="font-size: 13px;">
-      <strong>Figure 1:</strong> Simplified operational
-      architecture of a high-frequency trading system.
-      Source: Author's illustration, informed by Nasdaq (n.d.).
+      <strong>Figure 1:</strong> Simplified HFT 
+      system architecture.
+      Informed by Nasdaq (n.d.).
     </figcaption>
 
   </figure>
@@ -197,9 +185,9 @@ High-frequency trading (HFT) is a specialised form of algorithmic trading charac
          style="width: 100%; height: auto;">
 
     <figcaption style="font-size: 13px;">
-      <strong>Figure 2:</strong> Comparison of unicast
-      and multicast market data distribution.
-      Source: Author's illustration, based on Nasdaq (2024).
+      <strong>Figure 2:</strong> Unicast and
+      multicast data distribution.
+      Based on Nasdaq (2024).
     </figcaption>
 
   </figure>
@@ -207,23 +195,22 @@ High-frequency trading (HFT) is a specialised form of algorithmic trading charac
 </div>
 
     <p>
-The efficiency of these systems is heavily dependent on communication latency. Exchanges such as Nasdaq provide co-location facilities and multicast data feeds to reduce transmission delays and facilitate efficient market data distribution (Nasdaq, n.d.; Nasdaq, 2024). This infrastructure enables trading algorithms to respond rapidly to changing market conditions.
+Exchanges such as Nasdaq provide co-location facilities and multicast data feeds to minimise communication latency (Nasdaq, n.d.; Nasdaq, 2024), enabling rapid responses to changing market conditions.
 </p>
 
   <h4>2. Trading Speed and Latency</h4>
 
   <p>
-    Latency is the time delay between receiving market information and executing a trading response. Therefore, the minimisation of this delay (reducing the latency) results in a competitive advantage, enabling algorithms to exploit short-lived pricing discrepancies before the competition (other systems)
-  </p>
+Latency is the delay between receiving market information and executing a trading response. Minimising latency enables algorithms to exploit short-lived pricing discrepancies before competing systems.
+</p>
 
-    <p>
-      Optical fibre introduces a physical restraint on trading speed, as signals now travel at approximately two-thirds of the speed of light in a vacuum. To work around this, firms reduce the physical transmission distance via co-location, minimising propagation latency (time taken for a signal to travel from one location to another through the optical fibre cable). 
-    </p>
+<p>
+Signals travel through optical fibre at approximately two-thirds of the speed of light in a vacuum. Co-location reduces transmission distances, thereby minimising propagation latency, as demonstrated in Figure 3.
+</p>
 
-    <p>
-      The competition for minute latency advantages has created a technological arms race, potentially damaging market liquidity (Budish et al., 2015). Rapid execution may also accelerate market disturbances.
-    </p>
-
+<p>
+Competition for latency advantages has created a technological arms race, potentially damaging market liquidity (Budish et al., 2015). Rapid execution may also amplify market disturbances.
+</p>
     <!-- FIGURES 3 AND 4 -->
 
 <div style="display: flex;
@@ -245,12 +232,10 @@ The efficiency of these systems is heavily dependent on communication latency. E
     </div>
 
     <figcaption style="font-size: 13px;">
-      <strong>Figure 3:</strong> Theoretical relationship
-      between optical fibre length and one-way propagation
-      latency, assuming a signal velocity of
-      2 × 10<sup>8</sup> m/s.
+<strong>Figure 3:</strong> Optical fibre length against propagation
+      latency, assuming a signal velocity of 2 × 10<sup>8</sup> m/s.
       Source: Author's calculations.
-    </figcaption>
+</figcaption>
 
   </figure>
 
@@ -266,11 +251,9 @@ The efficiency of these systems is heavily dependent on communication latency. E
          style="width: 100%; height: auto;">
 
     <figcaption style="font-size: 13px;">
-      <strong>Figure 4:</strong> Empirical findings
-      on the high-frequency trading latency arms race.
+<strong>Figure 4:</strong> HFT latency arms race statistics. 
       Source: Aquilina, Budish and O'Neill (2021).
-    </figcaption>
-
+</figcaption>
   </figure>
 
 </div>
@@ -345,13 +328,12 @@ The efficiency of these systems is heavily dependent on communication latency. E
   <h4>3. Market Liquidity and Efficiency</h4>
 
   <p>
-    Market liquidity describes the ability to execute transactions without a significant fluctuation in asset prices. H-F traders can contribute to liquidity through continuous orders, however the rapid withdrawal of such orders during periods of market uncertainty can increase market vulnerability.
-  </p>
+Market liquidity describes the ability to execute transactions without significantly affecting asset prices. High-frequency traders can provide liquidity through order submission, but rapid order withdrawal during uncertainty increases market vulnerability.
+</p>
 
-    <p>
-      There is a linear relationship between order flow imbalance and short-term price changes, with the price impact coefficient inversely proportional to market depth (quantity of buy and sell orders available at different price levels within a financial market) (Cont et al., 2014).
-    </p>
-
+<p>
+Cont et al. (2014) established a linear relationship between order flow imbalance and short-term price changes, with the price impact coefficient approximately inversely proportional to market depth.
+</p>
 <!-- Mathematical price impact models -->
 
 <div style="display: flex;
@@ -423,9 +405,9 @@ The efficiency of these systems is heavily dependent on communication latency. E
 </div>
     
     <p>
-      As market depth decreases, identical order flow imbalances generate substantial market price fluctuations. This relationship provides a mathematical explanation for how liquidity withdrawal can increase volatility in the market.
-    </p>
-
+Declining market depth amplifies the price impact of identical order flow imbalances, providing a mathematical explanation for how liquidity withdrawal increases volatility.
+</p>
+    
     <figure style="max-width: 750px; margin: 25px auto; text-align: center;">
 
   <div id="liquidity_chart"
@@ -433,12 +415,10 @@ The efficiency of these systems is heavily dependent on communication latency. E
   </div>
 
   <figcaption style="font-size: 13px;">
-    <strong>Figure 5:</strong> Comparison of empirical
-    price impact exponents for ten selected US stocks
-    against the theoretical inverse proportionality
-    exponent. Source: Cont, Kukanov and Stoikov,
-    research manuscript, Table 3.
-  </figcaption>
+<strong>Figure 5:</strong> Empirical price impact exponents against 
+    theoretical inverse proportionality. 
+    Source: Cont et al. (2014), Table 3.
+</figcaption>
 
 </figure>
 
@@ -511,11 +491,11 @@ function drawLiquidityChart() {
 </script>
 
     <p>
-      Figure 5 compares estimated price impact exponents with the theoretical value of unity (1). The proximity of observed values to unity supports an approximately inverse relationship between market depth and price sensitivity, showing that declining liquidity can increase market disturbances.
-    </p>
+The proximity of the empirical exponents in Figure 5 to 1 supports an approximately inverse relationship between market depth and price sensitivity.
+</p>
 
     <p>
-Using Figure 6 below, adjust the three sliders to investigate how different market conditions influence price movements. Market depth represents the quantity of available buy and sell orders, whilst order flow imbalance represents the strength and direction of buying or selling pressure, with negative values indicating selling pressure and positive values indicating buying pressure. The price impact exponent controls how strongly changes in market depth affect price sensitivity. The price impact coefficient measures how sensitive the asset price is to each unit of order flow imbalance, whilst the predicted price change represents the resulting estimated increase or decrease in asset price. The graph and calculated values update automatically as the sliders are adjusted, allowing users to observe how reduced market liquidity can amplify price fluctuations. Use the preset scenarios to compare normal market conditions with liquidity withdrawal, observing how identical selling pressure can produce significantly greater price movements when market depth decreases.
+Adjust market depth (available orders), order flow imbalance (buying or selling pressure) and the price impact exponent (sensitivity to depth). The price impact coefficient measures sensitivity to order flow imbalance, whilst predicted price change estimates the resulting price movement. Compare the preset scenarios to observe how liquidity withdrawal amplifies identical selling pressure.
 </p>
 
 
@@ -681,10 +661,7 @@ Using Figure 6 below, adjust the three sliders to investigate how different mark
 </div>
 
 <p style="text-align: center; font-size: 13px;">
-  <strong>Figure 6:</strong> Interactive mathematical
-  model demonstrating the influence of market depth
-  and order flow imbalance on price sensitivity.
-  Source: Author's model, adapted from Cont et al. (2014).
+<strong>Figure 6:</strong> Interactive market depth and price sensitivity model. Source: Author's model, adapted from Cont et al. (2014).
 </p>
 
 <script>

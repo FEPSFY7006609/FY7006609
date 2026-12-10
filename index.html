@@ -966,15 +966,15 @@ google.charts.setOnLoadCallback(drawFlashCrashChart);
 
 function drawFlashCrashChart() {
 
-  const data = google.visualization.arrayToDataTable([
+ const data = google.visualization.arrayToDataTable([
     ['Time (ET)', 'Buy-side market depth',
      {role: 'style'}],
 
     ['Morning', 100000, '#147b83'],
     ['Mid-afternoon (<50k)', 50000, '#147b83'],
-['Approx. 14:44', 1000, '#c0392b']
-    ['14:45', 1000, '#c0392b']
-  ]);
+    ['14:40', 15000, '#e19b39'],
+    ['Approx. 14:44', 1000, '#c0392b']
+]);
 
   const options = {
 
